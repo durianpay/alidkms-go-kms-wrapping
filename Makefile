@@ -18,4 +18,4 @@ sha256sum:
 	sha256sum -b .build/alidkms-go-kms-wrapping-darwin-amd64 | head -c 64 > .build/alidkms-go-kms-wrapping-darwin-amd64.sha256sum
 	sha256sum -b .build/alidkms-go-kms-wrapping-darwin-arm64 | head -c 64 > .build/alidkms-go-kms-wrapping-darwin-arm64.sha256sum
 build-docker:
-	docker buildx build --platform linux/amd64,linux/arm64  --tag ghcr.io/durianpay/alidkms-go-kms-wrappping:latest --push .
+	docker buildx build --platform linux/amd64,linux/arm64 --tag ghcr.io/durianpay/alidkms-go-kms-wrappping:latest --push .
