@@ -2,7 +2,7 @@
 
 # AliDKMS Auto-Unseal Plugin
 
-This plugin is tested for Auto-Unseal using Alibaba Cloud DKMS Instance and Key, using AES_GCM method.
+This plugin is tested for Auto-Unseal using Alibaba Cloud Dedicated KMS Instance and Key, using AES_GCM method.
 
 
 ## Prerequisites
