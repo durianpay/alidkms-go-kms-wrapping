@@ -8,19 +8,25 @@ This plugin is tested for Auto-Unseal using Alibaba Cloud DKMS Instance and Key,
 ## Prerequisites
 
 ### Resources Needed
+
 Before you install it into your OpenBao instance, you need these resources in your alicloud project:
 
+
 1. AliCloud Dedicated KMS Instance
+
     To create or purchase your DKMS Instance, refer to [this documentation](https://www.alibabacloud.com/help/en/kms/key-management-service/getting-started/purchase-and-enable-a-kms-instance?spm=a2c63.p38356.help-menu-28933.d_1_0.fcb519c9m3ebcE).
 
 
 2. Alicloud KMS Key, with Generic credential type
+
     You need to attach KMS Key to the instance. To create KMS Key, refer to [this documentation](https://www.alibabacloud.com/help/en/kms/key-management-service/getting-started/getting-started-with-secrets-manager?spm=a2c63.p38356.help-menu-28933.d_1_2.cb4c4a08QhYxpT).
 
 3. Application Access Point (AAP) Network Rule and Policy
+
     Before you can create AAP Credential, you need to create Network Rule and Policy. For network rules, you need to insert your OpenBao IP. Then you need to attach the Network Rule into the Policy you create. For more info, refer to [this documentation](https://www.alibabacloud.com/help/en/kms/key-management-service/user-guide/aap-overview?spm=a2c63.p38356.help-menu-28933.d_2_8_0.2373ffbekxVxC9).
 
 4. AAP Client
+
     You need to create client that attached to policy above, and write down the password you create. For more info, refer to [this documentation](https://www.alibabacloud.com/help/en/kms/key-management-service/user-guide/create-an-aap?spm=a2c63.p38356.help-menu-28933.d_2_8_1.76a646ccWRTxH4)
 
 ### Files Needed
@@ -28,14 +34,21 @@ Before you install it into your OpenBao instance, you need these resources in yo
 After you created all the resources, you need to save / downloads:
 
 1. DKMS ca.cert
+
     You can download it in your DKMS page.
+
     Save it as file: ca.cert
 
+
 2. AAP Client Secret Key
+
     You can download it in your AAP page.
+
     Save it as file: clientKey.json
 
+
 3. Password you created in AAP Client
+
     Save it as file: clientPassword.txt
 
 
@@ -43,10 +56,15 @@ After you created all the resources, you need to save / downloads:
 
 If you're unsure of your AAP Credentials and DKMS Instance, you can test your credential using our binary provided in this repository release page. You can refer the test configuration file using the `sample-test.json` file.
 
+
 After you downloaded the binary, you can copy and change the `sample-test.json` file and test the credential by using command `alidks-go-kms-wrapping -test-file <your-test-file.json>`
 
+
 For example:
-```alidks-go-kms-wrapping -test-file sample-test.json```
+
+```
+alidks-go-kms-wrapping -test-file sample-test.json
+```
 
 
 ## How To Install
@@ -60,7 +78,9 @@ If you're using Kubernetes, you can create Init Container that copy the binary f
 For installing using OpenBao Helm, you can follow these steps:
 
 1. Create a secret files named `alidkms-credentials` inside the `openbao` namespace, that contains `ca.cert`, `clientKey.json` and `clientPassword.txt`
+
     For example:
+
     ```
     apiVersion: v1
     kind: Secret
@@ -76,7 +96,9 @@ For installing using OpenBao Helm, you can follow these steps:
         clientPassword.txt: "<copy your aap password here>"
     ```
 
+
 2. Update your OpenBao helm values, add this line inside the server block:
+
     ```
     server:
       ...
@@ -103,7 +125,9 @@ For installing using OpenBao Helm, you can follow these steps:
               mountPath: /opt/openbao/plugins
     ```
 
+
 2. Update your OpenBao configuration inside helm, please mind your server type block. This example uses `ha` for the type. Replace the needed configuration variable below.
+
     ```
     ha:
       ...
@@ -127,6 +151,7 @@ For installing using OpenBao Helm, you can follow these steps:
     ```
 
 4. Install the helm and init your OpenBao instance
+
     Refer to [this documentation](https://openbao.org/docs/commands/operator/init/) for initializing your OpenBao instance.
 
 ### Compute Instance
@@ -134,21 +159,32 @@ For installing using OpenBao Helm, you can follow these steps:
 For installing using standard Compute Instance, you can follow these steps:
 
 1. Download the binary in release page into OpenBao folder plugin, rename it to `alidkms-go-kms-wrapping`. If there's no plugins folder yet, you can simply create it. Note that you need to match the download for your instance OS and ARCH.
+
     For example: `/opt/openbao/plugins/alidkms-go-kms-wrapping`
 
+
 2. Change filemod so it can be executed.
+
     For example: `chmod +x /opt/openbao/plugins/alidkms-go-kms-wrapping`
 
+
 3. Copy your `ca.cert` into your preferred folder.
+
     For example: `/etc/openbao-alidkms/ca.cert`
 
+
 4. Copy your `clientKey.json` into your preferred folder.
+
     For example: `/etc/openbao-alidkms/clientKey.json`
 
+
 5. Create a txt file that contains your AAP client password.
+
     For example: `/etc/openbao-alidkms/clientPassword.txt`
 
+
 6. Edit your OpenBao configuration file, include this config and replace the needed configuration variable below.
+
     ```
     plugin_directory = "/opt/openbao/plugins"
 
@@ -167,8 +203,11 @@ For installing using standard Compute Instance, you can follow these steps:
     }
     ```
 
+
 7. Run and init your OpenBao instance
+
     Refer to [this documentation](https://openbao.org/docs/commands/operator/init/) for initializing your OpenBao instance.
+
 
 
 ## Migrating to AliDKMS Auto Unseal
