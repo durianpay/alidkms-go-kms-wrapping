@@ -1,0 +1,11 @@
+{
+    "plaintext": "any-text-you-like--does-not-really-matter",
+    "config": {
+        "kms_key_id": "key-xxxxxx",
+        "region": "ap-southeast-5",
+        "endpoint": "kst-xxxxxx.cryptoservice.kms.aliyuncs.com",
+        "ca": "file://ca.pem",
+        "client_key": "file://clientKey.json",
+        "password": "passxxxxxx"
+    }
+}
