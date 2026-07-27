@@ -12,7 +12,7 @@ This plugin is tested for Auto-Unseal using Alibaba Cloud Dedicated KMS Instance
 Before you install it into your OpenBao instance, you need these resources in your alicloud project:
 
 
-1. AliCloud Dedicated KMS Instance
+1. Alicloud Dedicated KMS Instance
 
     To create or purchase your DKMS Instance, refer to [this documentation](https://www.alibabacloud.com/help/en/kms/key-management-service/getting-started/purchase-and-enable-a-kms-instance?spm=a2c63.p38356.help-menu-28933.d_1_0.fcb519c9m3ebcE).
 
@@ -90,10 +90,10 @@ For installing using OpenBao Helm, you can follow these steps:
     type: Opaque
     stringData:
       ca.cert: |
-          <copy your ca.cert file content into this path. mind the tabbing!>
-        clientKey.json: |
-          <copy your ca.cert file content into this path. mind the tabbing!>
-        clientPassword.txt: "<copy your aap password here>"
+        <copy your ca.cert file content into this path. mind the tabbing!>
+      clientKey.json: |
+        <copy your ca.cert file content into this path. mind the tabbing!>
+      clientPassword.txt: "<copy your aap password here>"
     ```
 
 
@@ -129,25 +129,26 @@ For installing using OpenBao Helm, you can follow these steps:
 2. Update your OpenBao configuration inside helm, please mind your server type block. This example uses `ha` for the type. Replace the needed configuration variable below.
 
     ```
-    ha:
-      ...
-      config: |
+    server:
+      ha:
         ...
-        plugin_directory = "/opt/openbao/plugins"
+        config: |
+          ...
+          plugin_directory = "/opt/openbao/plugins"
 
-        plugin "kms" "alidkms" {
-          command   = "alidkms-go-kms-wrapping"
-          sha256sum = "<refer to release page within the file name extension .sha256sum>"
-        }
+          plugin "kms" "alidkms" {
+            command   = "alidkms-go-kms-wrapping"
+            sha256sum = "<refer to release page within the file name extension .sha256sum>"
+          }
 
-        seal "alidkms" {
-          kms_key_id = "<your alicloud dkms key id. ex: key-xxx>"
-          region     = "<region of your dkms instance. ex: ap-southeast-5>"
-          endpoint   = "<endpoint of your dkms instance. ex: kst-xxxx.cryptoservice.kms.aliyuncs.com"
-          ca         = "file:///.alidkms/ca.pem"
-          client_key = "file:///.alidkms/clientKey.json"
-          password   = "file:///.alidkms/password.txt"
-        }
+          seal "alidkms" {
+            kms_key_id = "<your alicloud dkms key id. ex: key-xxx>"
+            region     = "<region of your dkms instance. ex: ap-southeast-5>"
+            endpoint   = "<endpoint of your dkms instance. ex: kst-xxxx.cryptoservice.kms.aliyuncs.com>"
+            ca         = "file:///.alidkms/ca.pem"
+            client_key = "file:///.alidkms/clientKey.json"
+            password   = "file:///.alidkms/password.txt"
+          }
     ```
 
 4. Install the helm and init your OpenBao instance
